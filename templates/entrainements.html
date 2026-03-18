@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Planning des Entraînements</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h4>Entraînements de la semaine</h4>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Heure</th>
+                            <th>Type</th>
+                            <th>Participants</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entrainement in entrainements %}
+                        <tr>
+                            <td>{{ entrainement.date }}</td>
+                            <td>{{ entrainement.heure }}</td>
+                            <td>{{ entrainement.type }}</td>
+                            <td>{{ entrainement.participants }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">Aucun entraînement prévu</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4>Prochain entraînement</h4>
+            </div>
+            <div class="card-body">
+                <h5>Aujourd'hui à 20h</h5>
+                <p>Entraînement tactique</p>
+                <button class="btn btn-primary">Participer</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

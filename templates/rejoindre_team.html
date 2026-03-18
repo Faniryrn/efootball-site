@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Rejoindre Team Invictus</h1>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Formulaire d'adhésion</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label>Pseudo eFootball</label>
+                        <input type="text" name="pseudo" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Niveau</label>
+                        <select name="niveau" class="form-control" required>
+                            <option value="Débutant">Débutant</option>
+                            <option value="Amateur">Amateur</option>
+                            <option value="Intermédiaire">Intermédiaire</option>
+                            <option value="Avancé">Avancé</option>
+                            <option value="Expert">Expert</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Téléphone</label>
+                        <input type="tel" name="telephone" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Pourquoi voulez-vous rejoindre la team?</label>
+                        <textarea name="motivation" class="form-control" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

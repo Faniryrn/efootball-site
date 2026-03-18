@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Résultats des Matchs</h1>
+
+<div class="row">
+    {% for match in matches %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ match.competition }}</h5>
+                <div class="row text-center">
+                    <div class="col-5">
+                        <h4>{{ match.equipe1 }}</h4>
+                    </div>
+                    <div class="col-2">
+                        <h3>{{ match.score1 }} - {{ match.score2 }}</h3>
+                    </div>
+                    <div class="col-5">
+                        <h4>{{ match.equipe2 }}</h4>
+                    </div>
+                </div>
+                <p class="text-muted text-center">{{ match.date_match }}</p>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            Aucun résultat disponible
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

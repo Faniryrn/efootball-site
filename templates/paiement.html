@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Paiement par MVola</h1>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>Instructions de paiement</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h5>📱 Numéro MVola: <strong>034 00 000 00</strong></h5>
+                    <p>Nom: TEAM INVICTUS</p>
+                </div>
+                
+                <h5>Comment payer:</h5>
+                <ol>
+                    <li>Composez *145# sur votre téléphone</li>
+                    <li>Choisissez "Envoyer de l'argent"</li>
+                    <li>Entrez le numéro: <strong>034 00 000 00</strong></li>
+                    <li>Entrez le montant à payer</li>
+                    <li>Confirmez avec votre code secret</li>
+                    <li>Envoyez la confirmation par WhatsApp au 034 00 000 00</li>
+                </ol>
+                
+                <div class="mt-4">
+                    <h5>Tarifs:</h5>
+                    <ul class="list-group">
+                        <li class="list-group-item">Inscription tournoi: 5,000 Ar</li>
+                        <li class="list-group-item">Adhésion team: 10,000 Ar</li>
+                        <li class="list-group-item">Achat compte: Selon offre</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenue sur Team Invictus eFootball</h1>
+        <p class="col-md-8 fs-4">La meilleure team eFootball de Madagascar. Rejoignez notre communauté de joueurs passionnés!</p>
+        <a href="/rejoindre-team" class="btn btn-primary btn-lg">Rejoindre maintenant</a>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-4">
+        <div class="h-100 p-4 text-white bg-dark rounded-3">
+            <h2>Tournoi de la semaine</h2>
+            <p>Participez à nos tournois hebdomadaires et gagnez des prix exclusifs.</p>
+            <a href="/tournoi" class="btn btn-outline-light">S'inscrire</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="h-100 p-4 bg-primary text-white rounded-3">
+            <h2>Vente de comptes</h2>
+            <p>Comptes eFootball de qualité avec des joueurs mythiques.</p>
+            <a href="/vente-comptes" class="btn btn-outline-light">Voir les offres</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="h-100 p-4 text-white bg-success rounded-3">
+            <h2>Classement</h2>
+            <p>Consultez le classement de nos meilleurs joueurs.</p>
+            <a href="/classement" class="btn btn-outline-light">Voir le classement</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Actualités</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">🏆 Nouveau tournoi: Inscriptions ouvertes</li>
+                    <li class="list-group-item">🎮 Match amical ce weekend</li>
+                    <li class="list-group-item">💰 Promotion spéciale sur les comptes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Prochains événements</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Samedi 20: Tournoi hebdomadaire</li>
+                    <li class="list-group-item">Dimanche 21: Entraînement collectif</li>
+                    <li class="list-group-item">Lundi 22: Réunion d'équipe</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

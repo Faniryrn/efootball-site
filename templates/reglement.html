@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Règlement de la Team</h1>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        {% for regle in regles %}
+        <div class="card mb-3">
+            <div class="card-header bg-dark text-white">
+                <h4>{{ regle.titre }}</h4>
+            </div>
+            <div class="card-body">
+                <p>{{ regle.contenu }}</p>
+                <small class="text-muted">Dernière modification: {{ regle.date_modification.strftime('%d/%m/%Y') }}</small>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            Règlement en cours de rédaction...
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

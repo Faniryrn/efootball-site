@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Membres de la Team</h1>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Pseudo</th>
+                    <th>Nom complet</th>
+                    <th>Rôle</th>
+                    <th>Points</th>
+                    <th>Date d'inscription</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for membre in membres %}
+                <tr>
+                    <td>{{ membre.pseudo }}</td>
+                    <td>{{ membre.nom_complet or '-' }}</td>
+                    <td>{{ membre.role }}</td>
+                    <td>{{ membre.points }}</td>
+                    <td>{{ membre.date_inscription.strftime('%d/%m/%Y') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

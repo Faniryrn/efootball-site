@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Gestion des inscriptions tournoi</h1>
+
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h4>Inscriptions par semaine</h4>
+    </div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Pseudo</th>
+                    <th>Semaine</th>
+                    <th>Date</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inscription in inscriptions %}
+                <tr>
+                    <td>{{ inscription.id }}</td>
+                    <td>{{ inscription.pseudo }}</td>
+                    <td>{{ inscription.tournoi_semaine }}</td>
+                    <td>{{ inscription.date_inscription.strftime('%d/%m/%Y') }}</td>
+                    <td>
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="inscription_id" value="{{ inscription.id }}">
+                            <select name="statut" class="form-select form-select-sm" onchange="this.form.submit()">
+                                <option value="En attente" {% if inscription.statut == 'En attente' %}selected{% endif %}>En attente</option>
+                                <option value="Confirmé" {% if inscription.statut == 'Confirmé' %}selected{% endif %}>Confirmé</option>
+                                <option value="Annulé" {% if inscription.statut == 'Annulé' %}selected{% endif %}>Annulé</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td>
+                        <button class="btn btn-danger btn-sm">Supprimer</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

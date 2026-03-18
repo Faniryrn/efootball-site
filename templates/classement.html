@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Classement des Joueurs</h1>
+
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h4>Top joueurs de la saison</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Pseudo</th>
+                    <th>Points</th>
+                    <th>Matchs joués</th>
+                    <th>Victoires</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for joueur in classement %}
+                <tr>
+                    <td>
+                        {% if loop.index == 1 %}
+                            <span class="badge bg-warning">🥇</span>
+                        {% elif loop.index == 2 %}
+                            <span class="badge bg-secondary">🥈</span>
+                        {% elif loop.index == 3 %}
+                            <span class="badge bg-bronze" style="background-color: #cd7f32;">🥉</span>
+                        {% else %}
+                            {{ loop.index }}
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ joueur.pseudo }}</strong></td>
+                    <td>{{ joueur.points }}</td>
+                    <td>{{ joueur.matchs_joues if joueur.matchs_joues else 0 }}</td>
+                    <td>{{ joueur.victoires if joueur.victoires else 0 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

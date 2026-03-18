@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Tableau de bord Admin</h1>
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Membres</h5>
+                <h2>12</h2>
+                <a href="/admin/membres/manage" class="text-white">Gérer →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Tournois</h5>
+                <h2>4</h2>
+                <a href="/admin/tournoi/manage" class="text-white">Gérer →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5>Demandes</h5>
+                <h2>3</h2>
+                <a href="/admin/demandes" class="text-white">Voir →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Ventes</h5>
+                <h2>5</h2>
+                <a href="/admin/ventes/manage" class="text-white">Gérer →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Actions rapides</h4>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="/admin/tournoi/manage" class="btn btn-outline-primary">Modifier inscriptions tournoi</a>
+                    <a href="/admin/membres/manage" class="btn btn-outline-success">Ajouter un membre</a>
+                    <a href="/admin/ventes/manage" class="btn btn-outline-info">Ajouter compte à vendre</a>
+                    <a href="/admin/reglement/manage" class="btn btn-outline-warning">Modifier règlement</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Dernières activités</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group">
+                    <li class="list-group-item">Nouvelle inscription tournoi - Joueur123</li>
+                    <li class="list-group-item">Demande d'adhésion - ProGamer</li>
+                    <li class="list-group-item">Achat compte - 25,000 Ar</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

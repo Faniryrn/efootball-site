@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Inscription Tournoi eFootball</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>S'inscrire au tournoi</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label>Pseudo</label>
+                        <input type="text" name="pseudo" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Semaine du tournoi</label>
+                        <select name="semaine" class="form-control" required>
+                            <option value="Semaine 1">Semaine 1 (1-7 Mars)</option>
+                            <option value="Semaine 2">Semaine 2 (8-14 Mars)</option>
+                            <option value="Semaine 3">Semaine 3 (15-21 Mars)</option>
+                            <option value="Semaine 4">Semaine 4 (22-28 Mars)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">S'inscrire</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4>Inscriptions en cours</h4>
+            </div>
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Pseudo</th>
+                            <th>Semaine</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inscription in inscriptions %}
+                        <tr>
+                            <td>{{ inscription.pseudo }}</td>
+                            <td>{{ inscription.tournoi_semaine }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if inscription.statut == 'Confirmé' else 'warning' }}">
+                                    {{ inscription.statut }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
